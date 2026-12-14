@@ -103,6 +103,7 @@
     intro.close();
   }
   intro.addEventListener("close", () => {
+    clearTimeout(introTimer);
     intro.classList.remove("is-opening");
     document.getElementById("intro-open").disabled = false;
     try { sessionStorage.setItem("m14-preview-dossier-opened", "1"); } catch { /* Preview works without storage. */ }
@@ -111,7 +112,7 @@
     event.currentTarget.disabled = true;
     intro.classList.add("is-opening");
     if (reducedMotion.matches) closeIntro();
-    else introTimer = setTimeout(closeIntro, 680);
+    else introTimer = setTimeout(closeIntro, 3000);
   });
   document.getElementById("intro-skip").addEventListener("click", closeIntro);
   document.getElementById("reopen-dossier").addEventListener("click", () => intro.showModal());
